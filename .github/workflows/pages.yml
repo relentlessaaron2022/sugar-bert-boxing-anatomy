@@ -6,9 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
@@ -17,9 +15,6 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Restore binary assets
@@ -29,14 +24,11 @@ jobs:
           base64 -d .binary-src/sugar-bert-boxing-logo.jpg.b64 > website/boxing-anatomy/brand/sugar-bert-boxing-logo.jpg
           cat .binary-src/glb.part00 .binary-src/glb.part01 .binary-src/glb.part02 .binary-src/glb.part03 .binary-src/glb.part04 | base64 -d > website/boxing-anatomy/rig/human-muscle-rig.meshopt.glb
           ls -la website/boxing-anatomy/brand website/boxing-anatomy/rig
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+          sha256sum website/boxing-anatomy/brand/sugar-bert-boxing-logo.jpg website/boxing-anatomy/rig/human-muscle-rig.meshopt.glb
+      - name: Publish static build to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          enablement: true
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: website/boxing-anatomy
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: website/boxing-anatomy
+          publish_branch: gh-pages
+          force_orphan: true
