@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0B0D" />
+    <meta name="description" content="Sugar Bert Boxing Anatomy: looping boxing scenarios on a 3D anatomy figure, with muscle highlights and joint angles computed from the model." />
+    <link rel="icon" href="brand/sugar-bert-boxing-logo.jpg" />
+    <title>Sugar Bert Boxing Anatomy</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage"></canvas>
+      <svg id="label-lines" aria-hidden="true"></svg>
+      <div id="labels" aria-hidden="true"></div>
+
+      <header class="top">
+        <div class="brand">
+          <div class="logo-plate">
+            <img src="brand/sugar-bert-boxing-logo.jpg" alt="Sugar Bert Boxing" width="700" height="237" />
+          </div>
+          <h1>Sugar Bert Boxing Anatomy</h1>
+        </div>
+        <button id="about-open" type="button">Credits</button>
+      </header>
+
+      <aside class="panel scenarios" id="scenario-panel">
+        <p class="panel-kicker">Scenarios</p>
+        <div id="scenario-list" class="scenario-list"></div>
+      </aside>
+
+      <aside class="panel readout" id="readout">
+        <p class="panel-kicker" id="phase-kicker">Phase</p>
+        <h2 id="scenario-name">Jab</h2>
+        <p id="picked" class="picked" hidden></p>
+        <p id="coach" class="coach"></p>
+        <p id="scenario-copy" class="copy"></p>
+        <p id="scenario-when" class="when"></p>
+        <div class="metrics">
+          <div><span>Lead elbow</span><strong id="m-elbow-l">—</strong><em>computed from the model</em></div>
+          <div><span>Rear elbow</span><strong id="m-elbow-r">—</strong><em>computed from the model</em></div>
+          <div><span>Lead shoulder</span><strong id="m-shoulder-l">—</strong><em>computed from the model</em></div>
+          <div><span>Hip rotation</span><strong id="m-hip">—</strong><em>pose angle, degrees</em></div>
+        </div>
+        <canvas id="spark" width="280" height="54" aria-label="Lead elbow angle over the loop, computed from the model"></canvas>
+        <p class="spark-caption">Lead elbow angle across this loop, computed from the model</p>
+        <p class="panel-kicker muscles-kicker">Active muscles</p>
+        <ul id="muscle-list" class="muscle-list"></ul>
+        <div id="movekit" class="movekit" hidden></div>
+      </aside>
+
+      <footer class="transport">
+        <button id="play" type="button">Pause</button>
+        <label class="scrub">
+          <span class="sr">Timeline</span>
+          <input id="timeline" type="range" min="0" max="1000" value="0" />
+        </label>
+        <div class="speeds" role="group" aria-label="Playback speed">
+          <button type="button" data-speed="0.25">0.25×</button>
+          <button type="button" data-speed="0.5">0.5×</button>
+          <button type="button" data-speed="1" class="on">1×</button>
+        </div>
+        <div class="cams" role="group" aria-label="Camera">
+          <button type="button" data-cam="front">Front</button>
+          <button type="button" data-cam="side">Side</button>
+          <button type="button" data-cam="three" class="on">¾</button>
+          <button type="button" data-cam="close">Arm</button>
+        </div>
+        <button id="labels-toggle" type="button">Labels</button>
+      </footer>
+
+      <div id="about" class="about" hidden>
+        <div class="about-card">
+          <button id="about-close" type="button" class="close">Close</button>
+          <h2>Credits</h2>
+          <p>Sugar Bert Boxing Anatomy is a teaching viewer. Joint angles on the readout are computed from the posed model. It does not report measured force, power, or punch speed.</p>
+          <h3>Human Muscle Rig</h3>
+          <p>The figure, joint solver, and palette highlighting come from <a href="https://github.com/robin38n/human-muscle-rig">human-muscle-rig</a> v1.1.0. Viewer code is MIT. Release assets are CC BY 4.0.</p>
+          <p>human-muscle-rig © 2026 Robin Neubauer, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/).</p>
+          <h3>MoveKit Exercise Database</h3>
+          <p>Exercise data by <a href="https://movekit.com">MoveKit</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Shadow boxing, jump rope, medicine-ball throw, medicine-ball slam, and burpee supply muscle groups and MET estimates. Watermarked MoveKit preview videos are not included.</p>
+          <h3>Flexodeal</h3>
+          <p><a href="https://github.com/sfu-nml/flexodeal">Flexodeal</a> (LGPL-2.1) is a C++ finite-element muscle library built on deal.II. It is not used in this viewer. Activated muscles swell with a small visual offset along the surface. That swell is a drawing cue, not a Flexodeal simulation.</p>
+          <h3>Also</h3>
+          <p>three.js renders the scene. Boxing gloves are simple meshes made for this app. Coaching notes describe the movement in plain language; they are not clinical measurements.</p>
+        </div>
+      </div>
+
+      <p id="status" class="status">Loading the anatomy rig…</p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
